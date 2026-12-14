@@ -76,8 +76,8 @@ html[dir="rtl"] .btn:hover::after{transform:translateX(-4px)}
 .nav__mark{width:30px;height:32px;color:var(--gold);display:block;opacity:0;transition:opacity .2s}
 .nav__mark svg{width:100%;height:100%;fill:currentColor;display:block}
 .nav.has-mark .nav__mark{opacity:1}
-.nav__word{font-family:"Anton",sans-serif;font-size:19px;letter-spacing:.06em;line-height:1;display:flex;gap:5px;align-items:flex-start}
-.nav__word b{font-weight:400;color:var(--gold);font-size:11px;writing-mode:vertical-rl;letter-spacing:.04em}
+.nav__word{font-family:"Anton",sans-serif;font-size:19px;letter-spacing:.06em;line-height:1;display:flex;gap:5px;align-items:flex-start;direction:ltr;unicode-bidi:isolate}
+.nav__word b{font-weight:400;color:var(--gold);font-size:.902em;line-height:1;writing-mode:vertical-rl;letter-spacing:0;margin-top:.05em}
 .nav__links{display:flex;gap:clamp(16px,2.6vw,40px);font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 html[lang="ar"] .nav__links{letter-spacing:0;font-size:15px}
 .nav__links a{position:relative;padding:14px 0}
@@ -210,7 +210,12 @@ html[dir="rtl"] .menu__bar i{transform-origin:right}
 .loc{position:relative;height:820vh;background:var(--ink)}
 .loc__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .loc__map{position:absolute;inset:0;background:#141415}
-.loc__map canvas{outline:0}
+.loc__map canvas{outline:0;opacity:var(--dim,1)}
+.loc__map .maplibregl-canvas-container{opacity:var(--veil,1)}
+.loc__intro.loc__fly{opacity:0;place-content:start center;padding-top:15vh}
+.loc__fly .loc__title span:last-child{font-size:clamp(3.4rem,11vw,10rem)}
+html[lang="ar"] .loc__fly .loc__title span:last-child{font-size:clamp(3.2rem,10vw,9rem)}
+@media (max-width:860px){.loc__intro.loc__fly{place-content:end center;padding-top:0;padding-bottom:14vh}}
 .loc__shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(to bottom,rgba(20,20,21,.9),transparent 16%,transparent 84%,rgba(20,20,21,.85)),
   radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(20,20,21,.55))}
@@ -619,11 +624,12 @@ html[lang="ar"] .loader__msg-a{letter-spacing:0;font-family:"IBM Plex Sans Arabi
 .loader__msg-b i{font-style:normal;color:var(--gold)}
 html[lang="ar"] .loader__msg-b{font-family:"Alexandria",system-ui,sans-serif;font-weight:900;letter-spacing:0;font-size:clamp(26px,4.2vw,50px)}
 @media (prefers-reduced-motion:reduce){.ld-wave,.loader__brew em::after,.loader.is-pouring .ld-stream,.loader.is-ready .ld-steam path{animation:none}.loader__brew em::after{clip-path:none}.loader.is-ready .ld-steam path{opacity:.5;stroke-dasharray:none}}
-.foot__devrow{display:flex;justify-content:flex-start;padding-bottom:26px;margin-top:-14px}
-.foot__dev{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.08em;color:var(--mute);text-decoration:none;opacity:.9;transition:opacity .2s}
-.foot__dev img{display:block;width:64px;height:auto}
-.foot__dev:hover{opacity:1;color:var(--white)}
+.foot__devrow{display:flex;justify-content:center;padding-bottom:30px;margin-top:-6px}
+.foot__dev{display:inline-flex;align-items:center;gap:10px;direction:ltr;background:#fff;border-radius:999px;padding:9px 18px 9px 16px;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0D209F;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.foot__dev img{display:block;width:96px;height:auto}
+.foot__dev:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(13,32,159,.45)}
 .foot__dev:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.foot__dev{transition:none}.foot__dev:hover{transform:none}}
 
 /* =====================================================================
    Hero, second pass: the cup arrives by itself, glow, drifting beans, two actions
