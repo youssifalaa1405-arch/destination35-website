@@ -6,19 +6,19 @@
     'hero.m1': 'المملكة العربية السعودية', 'hero.m2': 'القطيف', 'hero.m3': 'قهوة مختصة',
     'hero.l1a': 'قهوة', 'hero.l1b': 'تحبها',
     'hero.l2a': 'وجودة', 'hero.l2b': 'تفخر بها',
-    'hero.l3a': 'منذ', 'hero.l3b': '٢٠١٩',
+    'hero.l3a': 'منذ', 'hero.l3b': '١٤٤٠هـ',
     'hero.hint': 'مرّر للأسفل', 'hero.cta1': 'شاهد المنيو', 'hero.cta2': 'اعثر على فرع',
     'story.eyebrow': 'من نحن؟',
     'story.statement': 'منذ انطلاقة ديستنيشن 35 ونحن نرسم ملامح تجربة قهوة استثنائية تنبع من الشغف بالتفاصيل والجودة.',
-    'story.p1': 'بدأت رحلتنا من المنطقة الشرقية في المملكة العربية السعودية، حيث أسسنا حضورنا من خلال خمسة فروع، تشمل فرعين محليين، وفرعين درايف ثرو، وفرع خدمة داخلية، لنكون قريبين من عملائنا بأسلوب عصري يلبي مختلف احتياجاتهم.',
-    'story.p2': 'وفي عام 2026 خطونا خطوة نوعية استراتيجية بافتتاح أول فرع دولي لنا في مدينة شيكاغو، لننقل تجربة القهوة السعودية الأصيلة بمفهوم عالمي.',
-    'stat.1': 'التأسيس في القطيف', 'stat.2': 'فروع في المنطقة الشرقية', 'stat.3': 'دولتان: السعودية وأمريكا',
+    'story.p1': 'بدأت رحلتنا من المنطقة الشرقية في المملكة العربية السعودية، حيث أسسنا حضورنا من خلال سبعة فروع، تشمل ثلاثة فروع محلية، وثلاثة فروع درايف ثرو، وفرع خدمة داخلية، لنكون قريبين من عملائنا بأسلوب عصري يلبي مختلف احتياجاتهم.',
+    'story.p2': 'وفي عام 2026 خطونا خطوة نوعية استراتيجية بافتتاح أول فرع دولي لنا في الولايات المتحدة الأمريكية - مدينة شيكاغو، ليصل عدد فروعنا إلى ثمانية فروع، ولننقل تجربة القهوة السعودية الأصيلة بمفهوم عالمي.',
+    'stat.1': 'التأسيس في القطيف', 'stat.2': 'فروع: سبعة في السعودية وفرع في أمريكا', 'stat.3': 'دولتان: السعودية وأمريكا',
     'menu.eyebrow': 'منتجاتنا المميزة',
     'menu.title': 'رواد في ابتكار المنتجات مع التركيز على الذوق والجودة.',
     'menu.c1': 'قهوة ومشروبات', 'menu.c1p': 'قهوة مختصة بمعايير عالية ونكهات متوازنة ومشروبات منعشة.',
     'menu.c2': 'فطور وسندويشات', 'menu.c2p': 'أطباق فطور محضّرة بإتقان لتبدأ يومك بأسلوب مميز.',
     'menu.c3': 'حلويات ومخبوزات', 'menu.c3p': 'حلويات مميزة تُقدَّم بتفاصيل فاخرة وطعم لا يُنسى.',
-    'loc.eyebrow': 'تواجدنا محلياً', 'loc.t1': 'خمس وجهات في', 'loc.t2': 'القطيف',
+    'loc.eyebrow': 'تواجدنا محلياً', 'loc.t1': 'سبعة فروع في', 'loc.t2': 'المملكة', 'loc.f1': 'وفرع في', 'loc.f2': 'شيكاغو',
     'sig.eyebrow': 'منتجاتنا المميزة',
     'fm.eyebrow': 'المنيو كاملاً', 'fm.title': 'كل ما نقدّمه.',
     'fm.lede': 'اختر الفرع ثم القسم. الأسعار بالريال السعودي وتختلف من فرع لآخر.',
@@ -27,15 +27,15 @@
     'new.p': 'دولسي دي ليتشي الغني ممزوج بالفستق: كريمي، بحلاوة الكراميل، وناعم حتى آخر رشفة.',
     'new.cta': 'اعثر على أقرب فرع',
     'vis.eyebrow': 'طرق الزيارة', 'vis.title': 'قهوتك، على طريقتك.',
-    'vis.lede': 'اجلس في أحد مقاهينا، أو اطلب من سيارتك عبر الدرايف ثرو، أو خذ كوبك وأنت في المستشفى.',
-    'vis.m1': 'الجلسات', 'vis.m1p': 'مقهيان في القطيف للجلوس واللقاء وأخذ وقتك.',
+    'vis.lede': 'اجلس في أحد مقاهينا، أو اطلب من سيارتك عبر الدرايف ثرو، أو خذ كوبك وأنت في مستشفى القطيف المركزي.',
+    'vis.m1': 'الجلسات', 'vis.m1p': 'ثلاثة مقاهٍ في القطيف والدمام للجلوس واللقاء وأخذ وقتك.',
     'vis.m2': 'درايف ثرو', 'vis.m2p': 'اطلب من سيارتك وأكمل طريقك.',
     'vis.m3': 'خذها وامشِ', 'vis.m3p': 'منصة خدمة داخل المستشفى، للموظفين والزوار.',
-    'vis.b0': 'شارع القدس', 'vis.b1': 'السي فرونت', 'vis.b2': 'الشاطئ', 'vis.b3': 'الهدلة', 'vis.b4': 'مستشفى القطيف المركزي',
-    'foot.t1': 'ارتشف', 'foot.t2': 'شيئاً', 'foot.t3': 'مذهلاً.',
+    'vis.b0': 'شارع القدس', 'vis.b1': 'السي فرونت', 'vis.b2': 'الشاطئ', 'vis.b3': 'الهدلة', 'vis.b4': 'مستشفى القطيف المركزي', 'vis.b5': 'سيهات', 'vis.b6': 'تكية بحر، الدمام',
+    'foot.t1': 'لكل رشفة', 'foot.t2': 'مزاج', 'foot.t3': 'ولكل كوب حكاية.',
     'foot.cta1': 'اعثر على أقرب فرع', 'foot.cta2': 'راسلنا على واتساب',
     'foot.h1': 'تواصل', 'foot.h2': 'السعودية', 'foot.h3': 'الولايات المتحدة', 'foot.h4': 'تابعنا',
-    'foot.ksa': 'خمسة فروع في القطيف، المنطقة الشرقية', 'foot.see': 'شاهد الخريطة',
+    'foot.ksa': 'سبعة فروع في القطيف وسيهات والدمام، المنطقة الشرقية', 'foot.see': 'شاهد الخريطة',
     'foot.usa': 'شارع 103 غرب، بالوس هيلز، إلينوي', 'foot.rights': 'جميع الحقوق محفوظة.', 'foot.dev': 'تطوير',
     'load.a': 'قهوة مختصة', 'load.b': 'نحضّر قهوتك', 'load.d1': 'وجهتك', 'load.d2': 'هنا.', 'load.c': 'القطيف، السعودية'
   };
@@ -57,9 +57,16 @@
     { id: 'hospital', lng: 49.9681995, lat: 26.5240987, year: 2026, img: 'assets/img/type-inhouse.webp', bearing: -12,
       en: { name: 'Qatif Central Hospital', type: 'In-house', text: 'Inside the main public hospital of the Qatif region.', alt: 'Destination 35 in-house service counter' },
       ar: { name: 'مستشفى القطيف المركزي', type: 'خدمة داخلية', text: 'يقع داخل أهم مستشفى عام في منطقة القطيف.', alt: 'منصة الخدمة الداخلية في ديستنيشن 35' } },
+    { id: 'saihat', lng: 49.992908, lat: 26.488174, year: 2026, img: 'assets/img/type-drive.webp', bearing: 20,
+      en: { name: 'Saihat', type: 'Drive-thru', text: 'Our newest drive-thru, in Saihat by the Dhahran - Jubail road.', alt: 'Destination 35 drive-thru kiosk at sunset' },
+      ar: { name: 'سيهات', type: 'درايف ثرو', text: 'أحدث فروع الدرايف ثرو، يقع في سيهات بالقرب من طريق الظهران - الجبيل.', alt: 'كشك درايف ثرو ديستنيشن 35 عند الغروب' } },
+    { id: 'takiya', lng: 50.1339023, lat: 26.4965449, year: 2026, img: 'assets/img/branch-takiya.webp', bearing: -22,
+      link: 'https://maps.google.com/?cid=14657440462782850201',
+      en: { name: 'Takyt Bahar, Dammam', type: 'Café', text: 'A two-storey glass café right on the beach at Takyt Bahar in Dammam.', alt: 'Destination 35 glass-fronted café on the beach at Takyt Bahar, Dammam' },
+      ar: { name: 'تكية بحر، الدمام', type: 'فرع محلي', text: 'مقهى زجاجي من طابقين يطل مباشرة على شاطئ البحر في تكية بحر بالدمام.', alt: 'واجهة مقهى ديستنيشن 35 الزجاجية على الشاطئ في تكية بحر بالدمام' } },
     { id: 'chicago', lng: -87.8009, lat: 41.7066, year: 2026, img: 'assets/img/int-2.webp', bearing: 0, world: true,
       en: { name: 'Chicago, USA', type: 'Café', text: 'Our first international branch, taking the Saudi coffee experience to the world.', alt: 'Destination 35 café interior with a city skyline mural' },
-      ar: { name: 'شيكاغو، أمريكا', type: 'فرع دولي', text: 'أول فروعنا دولياً، لننقل تجربة ديستنيشن إلى آفاق أوسع.', alt: 'داخل مقهى ديستنيشن 35 مع جدارية لأفق المدينة' } }
+      ar: { name: 'شيكاغو، الولايات المتحدة', type: 'فرع دولي', text: 'أول فروعنا دولياً، لننقل تجربة ديستنيشن إلى آفاق أوسع.', alt: 'داخل مقهى ديستنيشن 35 مع جدارية لأفق المدينة' } }
   ];
   window.D35_UI = {
     en: { since: 'Since', go: 'Directions', of: 'of' },
@@ -75,6 +82,7 @@
     document.documentElement.lang = ar ? 'ar' : 'en';
     document.documentElement.dir = ar ? 'rtl' : 'ltr';
     nodes.forEach(n => { const k = n.dataset.i18n; n.innerHTML = ar ? (AR[k] ?? EN[k]) : EN[k]; });
+    document.querySelectorAll('[data-count-ar]').forEach(n => { if (!n.dataset.countEn) n.dataset.countEn = n.dataset.count; n.dataset.count = ar ? n.dataset.countAr : n.dataset.countEn; n.textContent = n.dataset.count; });
     document.querySelectorAll('[data-lang-label]').forEach(n => { n.textContent = ar ? 'EN' : 'العربية'; });
     document.title = ar ? 'ديستنيشن 35 — قهوة مختصة' : 'Destination 35 — Specialty Coffee';
     try { localStorage.setItem('d35-lang', lang); } catch (e) {}

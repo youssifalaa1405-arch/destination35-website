@@ -264,11 +264,11 @@
 
   /* counters */
   $$('[data-count]').forEach(el => {
-    const end = +el.dataset.count, plain = el.hasAttribute('data-plain');
+    const plain = el.hasAttribute('data-plain'); let end = +el.dataset.count;
     if (reduce) return;
     const o = { v: plain ? end - 40 : 0 };
     el.textContent = Math.round(o.v);
-    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => { end = +el.dataset.count; if (plain) o.v = end - 40; gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = Math.round(o.v); } }); } });
   });
 
   /* ---------- menu: sideways rail */
@@ -315,11 +315,11 @@
     cardsEl.innerHTML = B.map((b, i) => `
       <article class="card" data-i="${i}" aria-hidden="true">
         <div class="card__top"><b>${String(i + 1).padStart(2, '0')} / ${String(B.length).padStart(2, '0')}</b><span class="card__chip">${b[L].type}</span></div>
-        <div class="card__name"><h3>${b[L].name}</h3><p>${b[L].text}</p></div>
+        <div class="card__name"><h3>${b[L].name}</h3></div>
         <div class="card__ph"><img src="${b.img}" alt="${b[L].alt}" loading="lazy"></div>
         <div class="card__foot">
           <div class="card__year"><small>${ui.since}</small><b>${b.year}</b></div>
-          <a class="card__go" href="https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}" target="_blank" rel="noopener" tabindex="-1">${ui.go} ↗</a>
+          <a class="card__go" href="${b.link || `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`}" target="_blank" rel="noopener" tabindex="-1">${ui.go} ↗</a>
         </div>
       </article>`).join('');
     dotsEl.innerHTML = B.map((b, i) => `<li><button type="button" data-i="${i}"><span>${b[L].name}</span></button></li>`).join('');
@@ -347,7 +347,7 @@
   let mapStarted = false;
   function startMap() {
     if (mapStarted) return; mapStarted = true;
-    D35_Map.init({ container: 'map', intro: $('#locIntro'), go: goTo, onActive: setActive });
+    D35_Map.init({ container: 'map', intro: $('#locIntro'), fly: $('#locFly'), go: goTo, onActive: setActive });
   }
   // load the map shortly before it is needed
   ScrollTrigger.create({ trigger: locSec, start: 'top 250%', once: true, onEnter: startMap });

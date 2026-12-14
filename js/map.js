@@ -2,7 +2,7 @@
 window.D35_Map = (function () {
   const B = window.D35_BRANCHES;
   const GOLD = '#d9b52e';
-  const OVERVIEW = { lng: 50.004, lat: 26.556 };
+  const OVERVIEW = { lng: 50.05, lat: 26.538 };
   const HOLD_IN = 0.7;          // intro hold, in beats
   const HOLD_OUT = 0.35;        // final hold
   const TRAVEL = 0.68;          // share of a beat spent moving; the rest rests on the branch
@@ -76,7 +76,7 @@ window.D35_Map = (function () {
   }
   const ROUTES = B.map((b, i) => (i === 0 ? null : arc([B[i - 1].lng, B[i - 1].lat], [b.lng, b.lat], b.world ? -0.12 : (i % 2 ? 0.16 : -0.16))));
 
-  function overviewZoom() { return isMobile() ? 10.4 : 11.55; }
+  function overviewZoom() { return isMobile() ? 9.7 : 10.9; }
   function branchZoom() { return isMobile() ? 14.1 : 14.7; }
 
   function keyframe(i) {
@@ -173,8 +173,18 @@ window.D35_Map = (function () {
       });
       onActive(idx);
     }
+    // the map stays hidden behind the opening title, then dims behind the "one in Chicago" title mid-flight
+    const introO = seg === 0 ? clamp(1 - t * 2.4) : 0;
+    const flyO = air ? Math.min(clamp((air.across - 0.015) / 0.07), clamp((0.62 - air.across) / 0.14)) : 0;
+    const box = map.getContainer();
+    box.style.setProperty('--veil', clamp((0.55 - introO) / 0.55).toFixed(3));
+    box.style.setProperty('--dim', (1 - 0.72 * flyO).toFixed(3));
+    if (els.fly) {
+      els.fly.style.opacity = flyO.toFixed(3);
+      els.fly.style.transform = 'translateY(' + ((1 - flyO) * 24).toFixed(1) + 'px)';
+    }
     if (els.intro) {
-      const o = seg === 0 ? clamp(1 - t * 2.4) : 0;
+      const o = introO;
       els.intro.style.opacity = o;
       els.intro.style.transform = `translateY(${(1 - o) * -30}px) scale(${1 + (1 - o) * 0.04})`;
     }
@@ -207,7 +217,7 @@ window.D35_Map = (function () {
   }
 
   function init(opts) {
-    els.intro = opts.intro; els.go = opts.go; onActive = opts.onActive || onActive;
+    els.intro = opts.intro; els.fly = opts.fly; els.go = opts.go; onActive = opts.onActive || onActive;
     map = new maplibregl.Map({
       container: opts.container, style: style(),
       center: [OVERVIEW.lng, OVERVIEW.lat], zoom: overviewZoom(),
