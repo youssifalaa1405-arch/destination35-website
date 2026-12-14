@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cascadia+Code:wght@400;600&family=Sacramento&family=Alexandria:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="css/main.css?v=8">
+<link rel="stylesheet" href="css/main.css?v=12">
 </head>
 <body>
 <!-- ============ LOADING SCREEN ============ -->
@@ -120,8 +120,8 @@
     <div class="story__text">
       <p class="eyebrow" data-i18n="story.eyebrow">Who we are</p>
       <h2 class="statement" id="statement" data-i18n="story.statement">Since 2019 we have been shaping an exceptional coffee experience, born from a passion for detail and quality.</h2>
-      <p class="lede" data-i18n="story.p1">Our journey began in the Eastern Province of Saudi Arabia, where we built our presence across five branches: two cafés, two drive-thrus and one in-house service branch, close to our guests wherever their day takes them.</p>
-      <p class="lede" data-i18n="story.p2">In 2026 we took a strategic step and opened our first international branch in Chicago, carrying the authentic Saudi coffee experience to the world.</p>
+      <p class="lede" data-i18n="story.p1">Our journey began in the Eastern Province of Saudi Arabia, where we built our presence across seven branches: three cafés, three drive-thrus and one in-house service branch, close to our guests wherever their day takes them.</p>
+      <p class="lede" data-i18n="story.p2">In 2026 we took a strategic step and opened our first international branch in Chicago, in the United States, bringing us to eight branches and carrying the authentic Saudi coffee experience to the world.</p>
     </div>
     <div class="story__media">
       <figure class="ph ph--tall" data-reveal><img src="assets/img/story-counter.webp" alt="Iced drinks lined up on the counter at Destination 35" loading="lazy" width="933" height="1400"></figure>
@@ -129,8 +129,8 @@
     </div>
   </div>
   <div class="wrap stats">
-    <div class="stat"><b data-count="2019" data-plain>2019</b><span data-i18n="stat.1">Founded in Qatif</span></div>
-    <div class="stat"><b data-count="5">5</b><span data-i18n="stat.2">Branches in the Eastern Province</span></div>
+    <div class="stat"><b data-count="2019" data-count-ar="1440" data-plain>2019</b><span data-i18n="stat.1">Founded in Qatif</span></div>
+    <div class="stat"><b data-count="8">8</b><span data-i18n="stat.2">Branches: seven in Saudi Arabia, one in the USA</span></div>
     <div class="stat"><b data-count="2">2</b><span data-i18n="stat.3">Countries, Saudi Arabia and the USA</span></div>
   </div>
 </section>
@@ -143,7 +143,10 @@
 
     <div class="loc__intro" id="locIntro">
       <p class="eyebrow" data-i18n="loc.eyebrow">Where to find us</p>
-      <h2 class="loc__title"><span class="script" data-i18n="loc.t1">Five destinations in</span><span data-i18n="loc.t2">Qatif</span></h2>
+      <h2 class="loc__title"><span class="script" data-i18n="loc.t1">Seven branches in</span><span data-i18n="loc.t2">KSA</span></h2>
+    </div>
+    <div class="loc__intro loc__fly" id="locFly" aria-hidden="true">
+      <p class="loc__title"><span class="script" data-i18n="loc.f1">And one in</span><span data-i18n="loc.f2">Chicago</span></p>
     </div>
 
     <div class="loc__cards" id="locCards"></div>
@@ -206,7 +209,7 @@
     <div class="fr__head">
       <p class="eyebrow eyebrow--dark" data-i18n="vis.eyebrow">Ways to visit</p>
       <h2 class="h2 h2--xl" data-i18n="vis.title">Your coffee, your way.</h2>
-      <p class="lede lede--dark" data-i18n="vis.lede">Sit down in one of our cafés, order from your car at a drive-thru, or pick up a cup on your way through the hospital.</p>
+      <p class="lede lede--dark" data-i18n="vis.lede">Sit down in one of our cafés, order from your car at a drive-thru, or pick up a cup at Qatif Central Hospital.</p>
     </div>
 
     <div class="models">
@@ -214,10 +217,11 @@
         <figure class="ph"><img src="assets/img/int-4.webp" alt="Bright seating area inside a Destination 35 café" loading="lazy"></figure>
         <div class="model__body">
           <h3 data-i18n="vis.m1">Dine in</h3>
-          <p data-i18n="vis.m1p">Two cafés in Qatif to sit, meet and take your time.</p>
+          <p data-i18n="vis.m1p">Three cafés in Qatif and Dammam to sit, meet and take your time.</p>
           <ul class="model__list">
             <li><button type="button" data-go="0" data-i18n="vis.b0">Al Quds Street</button></li>
             <li><button type="button" data-go="1" data-i18n="vis.b1">Sea Front</button></li>
+            <li><button type="button" data-go="6" data-i18n="vis.b6">Takyt Bahar, Dammam</button></li>
           </ul>
         </div>
       </article>
@@ -229,6 +233,7 @@
           <ul class="model__list">
             <li><button type="button" data-go="2" data-i18n="vis.b2">Al Shati</button></li>
             <li><button type="button" data-go="3" data-i18n="vis.b3">Al Hadla</button></li>
+            <li><button type="button" data-go="5" data-i18n="vis.b5">Saihat</button></li>
           </ul>
         </div>
       </article>
@@ -264,7 +269,7 @@
     </div>
     <div>
       <h3 data-i18n="foot.h2">Saudi Arabia</h3>
-      <p data-i18n="foot.ksa">Five branches in Qatif, Eastern Province</p>
+      <p data-i18n="foot.ksa">Seven branches in Qatif, Saihat and Dammam, Eastern Province</p>
       <a class="lnk" href="#locations" data-i18n="foot.see">See the map</a>
     </div>
     <div>
@@ -285,7 +290,7 @@
     <p class="foot__credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></p>
   </div>
   <div class="wrap foot__devrow">
-    <a class="foot__dev" href="https://mrics.art" target="_blank" rel="noopener" aria-label="Developed by MRICS, opens mrics.art"><span data-i18n="foot.dev">Developed by</span><img src="assets/logo/mrics-white.png" alt="MRICS" width="64" height="12" loading="lazy"></a>
+    <a class="foot__dev" href="https://mrics.art" target="_blank" rel="noopener" aria-label="Powered by MRICS, opens mrics.art"><span>Powered by</span><img src="assets/logo/mrics-cobalt.svg" alt="MRICS" width="96" height="18" loading="lazy"></a>
   </div>
 </footer>
 </main>
@@ -294,9 +299,9 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=6"></script>
-<script src="js/menu.js?v=6"></script>
-<script src="js/map.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/i18n.js?v=11"></script>
+<script src="js/menu.js?v=9"></script>
+<script src="js/map.js?v=13"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
