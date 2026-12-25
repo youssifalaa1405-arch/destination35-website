@@ -73,11 +73,10 @@ html[dir="rtl"] .btn:hover::after{transform:translateX(-4px)}
 .nav.is-light:not(.is-solid){color:var(--ink)}
 .nav.is-hidden{transform:translateY(-100%)}
 .nav__brand{display:flex;align-items:center;gap:12px;min-height:44px}
-.nav__mark{width:30px;height:32px;color:var(--gold);display:block;opacity:0;transition:opacity .2s}
+.nav__mark{width:30px;height:32px;color:var(--gold);display:block;opacity:1}
 .nav__mark svg{width:100%;height:100%;fill:currentColor;display:block}
 .nav.has-mark .nav__mark{opacity:1}
-.nav__word{font-family:"Anton",sans-serif;font-size:19px;letter-spacing:.06em;line-height:1;display:flex;gap:5px;align-items:flex-start;direction:ltr;unicode-bidi:isolate}
-.nav__word b{font-weight:400;color:var(--gold);font-size:.902em;line-height:1;writing-mode:vertical-rl;letter-spacing:0;margin-top:.05em}
+.nav__word{display:block;width:122px;aspect-ratio:195.92 / 30.63;background:var(--white);-webkit-mask:url(../assets/logo/wordmark.svg) center/contain no-repeat;mask:url(../assets/logo/wordmark.svg) center/contain no-repeat}
 .nav__links{display:flex;gap:clamp(16px,2.6vw,40px);font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 html[lang="ar"] .nav__links{letter-spacing:0;font-size:15px}
 .nav__links a{position:relative;padding:14px 0}
@@ -89,7 +88,7 @@ html[dir="rtl"] .nav__links a::after{transform-origin:right}
 html[lang="ar"] .lang{font-family:"Cascadia Code",monospace;letter-spacing:.1em;font-size:12px}
 .lang:hover{border-color:var(--gold);background:rgba(217,181,46,.1)}
 @media (max-width:900px){.nav__links{display:none}}
-@media (max-width:520px){.nav__end .btn{display:none}.nav__word{font-size:17px}}
+@media (max-width:520px){.nav__end .btn{display:none}.nav__word{width:108px}}
 
 /* ---------- hero */
 .hero{position:relative;height:300vh;background:var(--ink)}
@@ -667,3 +666,34 @@ html[lang="ar"] .loader__msg-b{font-family:"Alexandria",system-ui,sans-serif;fon
 .plane__body{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(217,181,46,.22),0 0 34px 6px rgba(217,181,46,.5),0 10px 18px rgba(0,0,0,.6);transform:scale(var(--ps,1));opacity:0;visibility:hidden}
 .plane svg{width:30px;height:30px;fill:var(--ink);display:block}
 @media (max-width:640px){html[lang="ar"] .hero__meta{font-size:11px;gap:8px}html[lang="ar"] .hero__meta .script{font-size:14px}}
+
+/* =========================================================
+   Client round 3: tidier branches intro, sideways navigation
+   ========================================================= */
+.loc__pin{--intro:1;touch-action:pan-y}
+.loc__intro{gap:14px}
+.loc__hint{margin:clamp(18px,4vh,40px) 0 0;display:grid;justify-items:center;gap:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+html[lang="ar"] .loc__hint{letter-spacing:0;font-size:15px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.loc__hint i{width:26px;height:42px;border:1.5px solid var(--gold);border-radius:14px;position:relative;display:block}
+.loc__hint i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:locHint 1.5s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes locHint{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+.loc__dots,.loc__coords,.loc__nav{opacity:calc(1 - var(--intro,1));transition:opacity .2s linear}
+.loc__nav{position:absolute;inset-inline-end:var(--gut);bottom:58px;display:flex;gap:10px;z-index:6;pointer-events:none}
+.loc__nav button,.sig__arrows button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1.5px solid rgba(217,181,46,.7);background:rgba(20,20,21,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:auto;transition:background .2s,color .2s,transform .15s}
+.loc__nav button:hover,.sig__arrows button:hover{background:var(--gold);color:var(--ink)}
+.loc__nav button:active,.sig__arrows button:active{transform:scale(.94)}
+.loc__nav button:focus-visible,.sig__arrows button:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.loc__nav svg,.sig__arrows svg{width:22px;height:22px;display:block}
+html[dir="rtl"] .loc__nav svg{transform:scaleX(-1)}
+.sig__pin{touch-action:pan-y}
+.sig__arrows{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:14px;direction:ltr;z-index:31;pointer-events:none}
+.sig--static .sig__arrows{display:none}
+@media (max-width:860px){
+  .loc__nav{inset-inline:10px;top:calc(var(--nav-h) + 8px);bottom:auto;justify-content:space-between}
+  .loc__nav button{width:44px;height:44px}
+  .loc__dots{top:calc(var(--nav-h) + 14px);gap:2px;inset-inline:60px}
+  .loc__dots button{min-width:24px;justify-content:center}
+  .sig__arrows{left:10px;right:10px;bottom:8px;transform:none;justify-content:space-between;gap:0}
+  .sig__arrows button{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.loc__hint i::after{animation:none}}
