@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cascadia+Code:wght@400;600&family=Sacramento&family=Alexandria:wght@400;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="css/main.css?v=12">
+<link rel="stylesheet" href="css/main.css?v=15">
 </head>
 <body>
 <!-- ============ LOADING SCREEN ============ -->
@@ -63,7 +63,7 @@
 <header class="nav" id="nav">
   <a class="nav__brand" href="#top" aria-label="Destination 35">
     <span class="nav__mark" id="navMark"><svg viewBox="239.78 175.77 137.88 145.38" aria-hidden="true"><use href="#pin"/></svg></span>
-    <span class="nav__word">DESTINATION<b>35</b></span>
+    <span class="nav__word" aria-hidden="true"></span>
   </a>
   <nav class="nav__links" aria-label="Main">
     <a href="#story" data-i18n="nav.story">Story</a>
@@ -144,6 +144,7 @@
     <div class="loc__intro" id="locIntro">
       <p class="eyebrow" data-i18n="loc.eyebrow">Where to find us</p>
       <h2 class="loc__title"><span class="script" data-i18n="loc.t1">Seven branches in</span><span data-i18n="loc.t2">KSA</span></h2>
+      <p class="loc__hint"><span data-i18n="loc.hint">Scroll down to explore the branches</span><i aria-hidden="true"></i></p>
     </div>
     <div class="loc__intro loc__fly" id="locFly" aria-hidden="true">
       <p class="loc__title"><span class="script" data-i18n="loc.f1">And one in</span><span data-i18n="loc.f2">Chicago</span></p>
@@ -152,6 +153,7 @@
     <div class="loc__cards" id="locCards"></div>
 
     <ol class="loc__dots" id="locDots" aria-label="Branches"></ol>
+    <div class="loc__nav" id="locNav"><button type="button" id="locPrev" aria-label="Previous branch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="locNext" aria-label="Next branch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <p class="loc__coords" id="locCoords" aria-hidden="true"></p>
   </div>
 </section>
@@ -170,6 +172,7 @@
     </div>
     <div class="sig__stage"><div class="sig__wheel" id="sigWheel"></div></div>
     <ol class="sig__ticks" id="sigTicks"></ol>
+    <div class="sig__arrows"><button type="button" id="sigPrev" aria-label="Previous product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="sigNext" aria-label="Next product"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <ul class="sig__static" id="sigStatic"></ul>
   </div>
 </section>
@@ -299,9 +302,9 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=11"></script>
-<script src="js/menu.js?v=9"></script>
-<script src="js/map.js?v=13"></script>
-<script src="js/main.js?v=11"></script>
+<script src="js/i18n.js?v=14"></script>
+<script src="js/menu.js?v=14"></script>
+<script src="js/map.js?v=14"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>
