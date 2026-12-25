@@ -344,7 +344,19 @@
     setSig(Math.round(pos));
   }
 
+  function goSig(i) {
+    i = Math.max(0, Math.min(SIGNATURES.length - 1, i));
+    const top = sig.getBoundingClientRect().top + window.scrollY;
+    const y = top + (i / (SIGNATURES.length - 1)) * (sig.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  const step = dir => goSig(Math.max(0, sigIdx) + dir);
+  if (sig) {
+    $('#sigPrev').addEventListener('click', () => step(-1));
+    $('#sigNext').addEventListener('click', () => step(1));
+  }
+
   buildSig();
-  window.D35_Sig = { turn, section: sig };
+  window.D35_Sig = { turn, step, section: sig };
   window.addEventListener('d35:lang', () => { if (el.panel) { renderBranches(); renderCats(); renderPanel(false); } buildSig(); });
 })();

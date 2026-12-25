@@ -308,7 +308,7 @@
   /* ---------- map */
   const B = window.D35_BRANCHES;
   const cardsEl = $('#locCards'), dotsEl = $('#locDots'), coordsEl = $('#locCoords'), locSec = $('#locations');
-  let cards = [], dots = [], current = -1;
+  let cards = [], dots = [], current = -1, lastOn = -1;
   const fmt = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`;
   function buildCards() {
     const L = lang(), ui = window.D35_UI[L];
@@ -329,6 +329,7 @@
   }
   function setActive(i) {
     current = i;
+    if (i >= 0) lastOn = i; else if (i === -1) lastOn = -1;
     cards.forEach((c, k) => {
       c.classList.toggle('is-on', k === i);
       c.classList.toggle('is-past', k < i);
@@ -343,6 +344,29 @@
     scrollToY(top + D35_Map.progressFor(i) * (locSec.offsetHeight - window.innerHeight));
   }
   buildCards();
+
+  // previous / next branch: arrows beside the dots, and a sideways swipe on the map
+  const stepBranch = dir => {
+    let t = dir > 0 ? (current >= 0 ? current + 1 : lastOn + 1) : (current >= 0 ? current - 1 : lastOn);
+    t = Math.min(B.length - 1, t);
+    if (t < 0) { scrollToY(locSec.getBoundingClientRect().top + window.scrollY + 2); return; }
+    goTo(t);
+  };
+  $('#locPrev').addEventListener('click', () => stepBranch(-1));
+  $('#locNext').addEventListener('click', () => stepBranch(1));
+  const onSwipe = (el, fn) => {
+    let x0 = 0, y0 = 0, on = false;
+    el.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; on = e.touches.length === 1; }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (!on) return; on = false;
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) fn(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  };
+  window.D35_onSwipe = onSwipe;
+  // in Arabic the next branch sits to the left, so a swipe to the right brings it in
+  onSwipe($('.loc__pin'), d => stepBranch(lang() === 'ar' ? -d : d));
+  if (window.D35_Sig && D35_Sig.step) onSwipe(D35_Sig.section, d => D35_Sig.step(d));
 
   let mapStarted = false;
   function startMap() {

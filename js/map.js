@@ -177,6 +177,7 @@ window.D35_Map = (function () {
     const introO = seg === 0 ? clamp(1 - t * 2.4) : 0;
     const flyO = air ? Math.min(clamp((air.across - 0.015) / 0.07), clamp((0.62 - air.across) / 0.14)) : 0;
     const box = map.getContainer();
+    if (els.intro) els.intro.parentNode.style.setProperty('--intro', introO.toFixed(3));
     box.style.setProperty('--veil', clamp((0.55 - introO) / 0.55).toFixed(3));
     box.style.setProperty('--dim', (1 - 0.72 * flyO).toFixed(3));
     if (els.fly) {
